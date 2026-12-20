@@ -80,8 +80,14 @@ npm run build
 
 ## Screenshots
 
-Screenshots will be added soon.
+## Screenshots
 
+![Screenshot 1](screenshots/1img.png.png)
+![Screenshot 2](screenshots/2img.png.png)
+![Screenshot 3](screenshots/3img.png.png)
+![Screenshot 4](screenshots/4img.png.png)
+![Screenshot 5](screenshots/5img.png.png)
+![Screenshot 6](screenshots/6img.png.png)
 ## Live Demo
 
 Coming Soon.
