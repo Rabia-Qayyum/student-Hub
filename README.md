@@ -145,7 +145,11 @@ If npm does not work in Windows PowerShell, use:
 
 ```powershell
 npm.cmd run build
+
 ```
+## Live Demo
+
+[ View StudentHub Live Demo](https://Rabia-Qayyum.github.io/student-Hub/)
 
 ## Author
 
