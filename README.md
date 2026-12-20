@@ -1,16 +1,97 @@
-# React + Vite
+# StudentHub — Student Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A responsive Student Management System built with React and Vite to manage student records through a simple and user-friendly dashboard.
 
-Currently, two official plugins are available:
+## Project Overview
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+StudentHub helps users manage student information, monitor student status, and organize records efficiently.
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Dashboard with total, active, and inactive student counts.
+- Add new student records.
+- View all registered students.
+- Edit and delete student records.
+- Search students by name or email.
+- Filter students by course and status.
+- About and Contact pages.
+- Responsive user interface.
+- Local storage for saving student records.
 
-## Expanding the Oxlint configuration
+## Technologies Used
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- React.js
+- JavaScript
+- HTML5
+- CSS3
+- React Router
+- Vite
+- Browser Local Storage
+
+## Project Structure
+
+```text
+studenthub/
+├── public/
+├── src/
+│   ├── elements/
+│   ├── media/
+│   ├── screens/
+│   ├── BaseCode.jsx
+│   ├── BaseCode.css
+│   ├── index.css
+│   └── main.jsx
+├── index.html
+├── package.json
+└── README.md
+```
+
+## Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Rabia-Qayyum/student-Hub.git
+```
+
+2. Open the project folder:
+
+```bash
+cd student-Hub
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
+
+```bash
+npm run dev
+```
+
+5. Build for production:
+
+```bash
+npm run build
+```
+
+## Screenshots
+
+Screenshots will be added soon.
+
+## Live Demo
+
+Coming Soon.
+
+## Author
+
+**Rabia Qayyum**
+
+GitHub: https://github.com/Rabia-Qayyum
+
+---
+
+Developed as a React.js Student Management System project.
