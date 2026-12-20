@@ -85,6 +85,61 @@ Screenshots will be added soon.
 ## Live Demo
 
 Coming Soon.
+## Run Locally
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/Rabia-Qayyum/student-Hub.git
+```
+
+**2. Navigate to project folder**
+
+```bash
+cd student-Hub
+```
+
+**3. Install dependencies**
+
+```bash
+npm install
+```
+
+If npm does not work in Windows PowerShell, use:
+
+```powershell
+npm.cmd install
+```
+
+**4. Start development server**
+
+```bash
+npm run dev
+```
+
+If npm does not work in Windows PowerShell, use:
+
+```powershell
+npm.cmd run dev
+```
+
+**5. Open in browser**
+
+```text
+http://localhost:5173/
+```
+
+## Build for Production
+
+```bash
+npm run build
+```
+
+If npm does not work in Windows PowerShell, use:
+
+```powershell
+npm.cmd run build
+```
 
 ## Author
 
