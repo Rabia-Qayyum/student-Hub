@@ -1,0 +1,113 @@
+
+.all-students h2 {
+  color: #172554;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.all-students > p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.student-filters {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.student-filters input,
+.student-filters select,
+.edit-form input,
+.edit-form select {
+  padding: 12px;
+  border: 1px solid #dbe1ea;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+}
+
+.student-filters input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.student-filters select {
+  min-width: 150px;
+}
+
+.student-table {
+  background: white;
+  border-radius: 12px;
+  overflow-x: auto;
+  border: 1px solid #e5e7eb;
+}
+
+.student-table table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.student-table th {
+  background: #f1f5f9;
+  color: #334155;
+  padding: 15px;
+  text-align: left;
+  font-size: 13px;
+}
+
+.student-table td {
+  padding: 15px;
+  border-top: 1px solid #e5e7eb;
+  color: #475569;
+  font-size: 13px;
+}
+
+.student-table button,
+.edit-form button {
+  border: none;
+  padding: 9px 13px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin: 3px;
+  background: #4f46e5;
+  color: white;
+}
+
+.student-table button:last-child {
+  background: #dc2626;
+}
+
+.student-table button:hover,
+.edit-form button:hover {
+  opacity: 0.85;
+}
+
+.edit-form {
+  background: white;
+  padding: 20px;
+  margin-bottom: 22px;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.edit-form h3 {
+  width: 100%;
+  color: #172554;
+}
+
+@media (max-width: 600px) {
+  .student-filters {
+    flex-direction: column;
+  }
+
+  .student-filters input,
+  .student-filters select {
+    width: 100%;
+  }
+}

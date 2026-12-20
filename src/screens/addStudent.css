@@ -1,0 +1,71 @@
+
+.add-student {
+  max-width: 850px;
+}
+
+.add-student h2 {
+  color: #172554;
+  font-size: 25px;
+  margin-bottom: 8px;
+}
+
+.add-student p {
+  color: #64748b;
+  margin-bottom: 25px;
+}
+
+.add-student form {
+  background: white;
+  padding: 28px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.add-student label {
+  display: block;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+.add-student input,
+.add-student select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dbe1ea;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+}
+
+.add-student input:focus,
+.add-student select:focus {
+  border-color: #6366f1;
+}
+
+.add-student button {
+  grid-column: 1 / -1;
+  padding: 13px;
+  background: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-student button:hover {
+  background: #4338ca;
+}
+
+@media (max-width: 600px) {
+  .add-student form {
+    grid-template-columns: 1fr;
+    padding: 18px;
+  }
+}
