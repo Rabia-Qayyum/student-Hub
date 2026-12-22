@@ -147,6 +147,8 @@ If npm does not work in Windows PowerShell, use:
 npm.cmd run build
 
 ```
+update live demo after chnging in code
+npm.cmd run deploy
 ## Live Demo
 
 [ View StudentHub Live Demo](https://Rabia-Qayyum.github.io/student-Hub/)

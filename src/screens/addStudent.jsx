@@ -11,15 +11,15 @@ function addStudent({ students, setStudents }) {
     email: "",
     course: "",
     semester: "",
-    status: "Active"
+    status: "Active",
   });
 
   function handleChange(e) {
     const { name, value } = e.target;
 
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [name]: value
+      [name]: value,
     }));
   }
 
@@ -28,10 +28,10 @@ function addStudent({ students, setStudents }) {
 
     const newStudent = {
       id: Date.now(),
-      ...formData
+      ...formData,
     };
 
-    setStudents(prev => [...prev, newStudent]);
+    setStudents((prev) => [...prev, newStudent]);
 
     alert("Student added successfully!");
 
@@ -40,7 +40,7 @@ function addStudent({ students, setStudents }) {
       email: "",
       course: "",
       semester: "",
-      status: "Active"
+      status: "Active",
     });
 
     navigate("/all-students");
@@ -48,8 +48,10 @@ function addStudent({ students, setStudents }) {
 
   return (
     <div className="add-student">
-      <h1>Add New Student</h1>
-      <p>Enter student information below.</p>
+      <div className="add-heading">
+        <h1>Add New Student</h1>
+        <p>Enter student information below.</p>
+      </div>
 
       <form onSubmit={handleSubmit} className="student-form">
         <label>Student Name</label>
@@ -90,7 +92,8 @@ function addStudent({ students, setStudents }) {
           required
         >
           <option value="">Select Semester</option>
-          {[1, 2, 3, 4, 5, 6, 7, 8].map(num => (
+
+          {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
             <option key={num} value={num}>
               Semester {num}
             </option>

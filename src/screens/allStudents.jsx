@@ -1,48 +1,20 @@
 
 import "./allStudents.css";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
-function AllStudents({ students, setStudents }) {
+function allStudents({ students, setStudents }) {
   const [search, setSearch] = useState("");
   const [courseFilter, setCourseFilter] = useState("All");
   const [statusFilter, setStatusFilter] = useState("All");
   const [editingStudent, setEditingStudent] = useState(null);
+  const [currentPage, setCurrentPage] = useState(1);
 
-  // Delete Student
-  function handleDelete(id) {
-    if (!window.confirm("Are you sure you want to delete this student?")) {
-      return;
-    }
+  const studentsPerPage = 5;
 
-    setStudents(prev => prev.filter(student => student.id !== id));
-  }
-
-  // Update Student
-  function handleEditSubmit(e) {
-    e.preventDefault();
-
-    setStudents(prev =>
-      prev.map(student =>
-        student.id === editingStudent.id ? editingStudent : student
-      )
-    );
-
-    setEditingStudent(null);
-    alert("Student updated successfully!");
-  }
-
-  const courses = [
-    ...new Set(students.map(student => student.course).filter(Boolean))
-  ];
-
-  // Search and Filters
-  const filteredStudents = students.filter(student => {
-    const name = (student.name || "").toLowerCase();
-    const email = (student.email || "").toLowerCase();
-
+  const filteredStudents = students.filter((student) => {
     const matchesSearch =
-      name.includes(search.toLowerCase()) ||
-      email.includes(search.toLowerCase());
+      student.name.toLowerCase().includes(search.toLowerCase()) ||
+      student.email.toLowerCase().includes(search.toLowerCase());
 
     const matchesCourse =
       courseFilter === "All" || student.course === courseFilter;
@@ -53,42 +25,79 @@ function AllStudents({ students, setStudents }) {
     return matchesSearch && matchesCourse && matchesStatus;
   });
 
+  const totalPages = Math.ceil(
+    filteredStudents.length / studentsPerPage
+  );
+
+  const startIndex = (currentPage - 1) * studentsPerPage;
+
+  const currentStudents = filteredStudents.slice(
+    startIndex,
+    startIndex + studentsPerPage
+  );
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [search, courseFilter, statusFilter]);
+
+  useEffect(() => {
+    if (currentPage > totalPages && currentPage > 1) {
+      setCurrentPage(Math.max(1, totalPages));
+    }
+  }, [currentPage, totalPages]);
+
+  const deleteStudent = (id) => {
+    if (window.confirm("Are you sure you want to delete this student?")) {
+      setStudents((prev) =>
+        prev.filter((student) => student.id !== id)
+      );
+    }
+  };
+
+  const saveEdit = (e) => {
+    e.preventDefault();
+
+    setStudents((prev) =>
+      prev.map((student) =>
+        student.id === editingStudent.id ? editingStudent : student
+      )
+    );
+
+    setEditingStudent(null);
+    alert("Student updated successfully!");
+  };
+
   return (
-    <div className="all-students">
-
-      <div className="students-heading">
-        <div>
-          <h1>All Students</h1>
-          <p>Manage, search, edit and delete student records.</p>
-        </div>
-
-        <div className="total-students">
-          Total Students: <strong>{students.length}</strong>
-        </div>
+    <div className="students-page">
+      <div className="page-heading">
+        <h1>All Students</h1>
+        <p>Manage and organize all registered students.</p>
       </div>
 
-      {/* Search and Filters */}
       <div className="student-filters">
         <input
-          type="search"
+          type="text"
           placeholder="Search by name or email..."
           value={search}
-          onChange={e => setSearch(e.target.value)}
+          onChange={(e) => setSearch(e.target.value)}
         />
 
         <select
           value={courseFilter}
-          onChange={e => setCourseFilter(e.target.value)}
+          onChange={(e) => setCourseFilter(e.target.value)}
         >
           <option value="All">All Courses</option>
-          {courses.map(course => (
-            <option key={course} value={course}>{course}</option>
+
+          {[...new Set(students.map((s) => s.course))].map((course) => (
+            <option key={course} value={course}>
+              {course}
+            </option>
           ))}
         </select>
 
         <select
           value={statusFilter}
-          onChange={e => setStatusFilter(e.target.value)}
+          onChange={(e) => setStatusFilter(e.target.value)}
         >
           <option value="All">All Status</option>
           <option value="Active">Active</option>
@@ -96,78 +105,7 @@ function AllStudents({ students, setStudents }) {
         </select>
       </div>
 
-      {/* Edit Form */}
-      {editingStudent && (
-        <form className="edit-form" onSubmit={handleEditSubmit}>
-          <h2>Edit Student</h2>
-
-          <div className="edit-grid">
-            <input
-              value={editingStudent.name || ""}
-              onChange={e => setEditingStudent({
-                ...editingStudent, name: e.target.value
-              })}
-              placeholder="Student Name"
-              required
-            />
-
-            <input
-              type="email"
-              value={editingStudent.email || ""}
-              onChange={e => setEditingStudent({
-                ...editingStudent, email: e.target.value
-              })}
-              placeholder="Email Address"
-              required
-            />
-
-            <input
-              value={editingStudent.course || ""}
-              onChange={e => setEditingStudent({
-                ...editingStudent, course: e.target.value
-              })}
-              placeholder="Course"
-              required
-            />
-
-            <input
-              value={editingStudent.semester || ""}
-              onChange={e => setEditingStudent({
-                ...editingStudent, semester: e.target.value
-              })}
-              placeholder="Semester"
-              required
-            />
-
-            <select
-              value={editingStudent.status || "Active"}
-              onChange={e => setEditingStudent({
-                ...editingStudent, status: e.target.value
-              })}
-            >
-              <option value="Active">Active</option>
-              <option value="Inactive">Inactive</option>
-            </select>
-          </div>
-
-          <div className="edit-actions">
-            <button type="submit" className="save-btn">
-              Save Changes
-            </button>
-
-            <button
-              type="button"
-              className="cancel-btn"
-              onClick={() => setEditingStudent(null)}
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-      )}
-
-      {/* Students Table */}
-      <div className="student-table">
+      <div className="students-table">
         <table>
           <thead>
             <tr>
@@ -181,42 +119,44 @@ function AllStudents({ students, setStudents }) {
           </thead>
 
           <tbody>
-            {filteredStudents.length > 0 ? (
-              filteredStudents.map(student => (
+            {currentStudents.length > 0 ? (
+              currentStudents.map((student) => (
                 <tr key={student.id}>
-                  <td className="student-name">{student.name}</td>
+                  <td>{student.name}</td>
                   <td>{student.email}</td>
                   <td>{student.course}</td>
                   <td>{student.semester}</td>
+
                   <td>
-                    <span className={`status-badge ${
-                      student.status === "Active" ? "active" : "inactive"
-                    }`}>
+                    <span
+                      className={`status ${student.status.toLowerCase()}`}
+                    >
                       {student.status}
                     </span>
                   </td>
-                  <td>
-                    <div className="action-buttons">
-                      <button
-                        className="edit-btn"
-                        onClick={() => setEditingStudent({...student})}
-                      >
-                        Edit
-                      </button>
 
-                      <button
-                        className="delete-btn"
-                        onClick={() => handleDelete(student.id)}
-                      >
-                        Delete
-                      </button>
-                    </div>
+                  <td className="action-buttons">
+                    <button
+                      className="edit-btn"
+                      onClick={() =>
+                        setEditingStudent({ ...student })
+                      }
+                    >
+                      Edit
+                    </button>
+
+                    <button
+                      className="delete-btn"
+                      onClick={() => deleteStudent(student.id)}
+                    >
+                      Delete
+                    </button>
                   </td>
                 </tr>
               ))
             ) : (
               <tr>
-                <td colSpan="6" className="empty-message">
+                <td colSpan="6" className="no-students">
                   No students found.
                 </td>
               </tr>
@@ -225,12 +165,140 @@ function AllStudents({ students, setStudents }) {
         </table>
       </div>
 
-      <p className="results-count">
-        Showing {filteredStudents.length} of {students.length} students
-      </p>
+      <div className="pagination-info">
+        Showing{" "}
+        {filteredStudents.length === 0 ? 0 : startIndex + 1}
+        {" - "}
+        {Math.min(
+          startIndex + studentsPerPage,
+          filteredStudents.length
+        )}
+        {" of "}
+        {filteredStudents.length} students
+      </div>
 
+      {totalPages > 1 && (
+        <div className="pagination">
+          <button
+            disabled={currentPage === 1}
+            onClick={() => setCurrentPage((p) => p - 1)}
+          >
+            Previous
+          </button>
+
+          {Array.from({ length: totalPages }, (_, i) => (
+            <button
+              key={i + 1}
+              className={currentPage === i + 1 ? "active-page" : ""}
+              onClick={() => setCurrentPage(i + 1)}
+            >
+              {i + 1}
+            </button>
+          ))}
+
+          <button
+            disabled={currentPage === totalPages}
+            onClick={() => setCurrentPage((p) => p + 1)}
+          >
+            Next
+          </button>
+        </div>
+      )}
+
+      {editingStudent && (
+        <div className="edit-modal">
+          <form
+            className="edit-modal-content"
+            onSubmit={saveEdit}
+          >
+            <h2>Edit Student</h2>
+
+            <label>Student Name</label>
+            <input
+              required
+              value={editingStudent.name}
+              onChange={(e) =>
+                setEditingStudent({
+                  ...editingStudent,
+                  name: e.target.value,
+                })
+              }
+            />
+
+            <label>Email Address</label>
+            <input
+              required
+              type="email"
+              value={editingStudent.email}
+              onChange={(e) =>
+                setEditingStudent({
+                  ...editingStudent,
+                  email: e.target.value,
+                })
+              }
+            />
+
+            <label>Course</label>
+            <input
+              required
+              value={editingStudent.course}
+              onChange={(e) =>
+                setEditingStudent({
+                  ...editingStudent,
+                  course: e.target.value,
+                })
+              }
+            />
+
+            <label>Semester</label>
+            <select
+              value={editingStudent.semester}
+              onChange={(e) =>
+                setEditingStudent({
+                  ...editingStudent,
+                  semester: e.target.value,
+                })
+              }
+            >
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((num) => (
+                <option key={num} value={num}>
+                  Semester {num}
+                </option>
+              ))}
+            </select>
+
+            <label>Status</label>
+            <select
+              value={editingStudent.status}
+              onChange={(e) =>
+                setEditingStudent({
+                  ...editingStudent,
+                  status: e.target.value,
+                })
+              }
+            >
+              <option value="Active">Active</option>
+              <option value="Inactive">Inactive</option>
+            </select>
+
+            <div className="modal-actions">
+              <button type="submit" className="save-btn">
+                Save Changes
+              </button>
+
+              <button
+                type="button"
+                className="cancel-btn"
+                onClick={() => setEditingStudent(null)}
+              >
+                Cancel
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }
 
-export default AllStudents;
+export default allStudents;

@@ -1,11 +1,12 @@
-
+import addStudent from "./screens/addStudent";
+import allStudents from "./screens/allStudents";
 import { useState, useEffect } from "react";
 import "./BaseCode.css";
 import { Routes, Route, NavLink } from "react-router-dom";
 
 import Dashboard from "./screens/Dashboard.jsx";
-import AddStudent from "./screens/addStudent.jsx";
-import AllStudents from "./screens/allStudents.jsx";
+import addStudent from "./screens/addStudent.jsx";
+import allStudents from "./screens/allStudents.jsx";
 import Contact from "./screens/Contact.jsx";
 import About from "./screens/About.jsx";
 
@@ -109,7 +110,7 @@ function BaseCode() {
             />
 
             <Route
-              path="/all-students"
+             path="/all-students"
               element={
                 <AllStudents
                   students={students}
