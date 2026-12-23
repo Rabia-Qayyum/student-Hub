@@ -39,28 +39,28 @@ function Dashboard({ students = [] }) {
 
       <div className="dashboard-cards">
         <div className="dashboard-card total-card">
-          <div className="card-icon">👥</div>
+          <div className="card-icon"></div>
           <h3>Total Students</h3>
           <h2>{total}</h2>
           <p>Registered students</p>
         </div>
 
         <div className="dashboard-card active-card">
-          <div className="card-icon">✓</div>
+          <div className="card-icon"></div>
           <h3>Active Students</h3>
           <h2>{active}</h2>
           <p>Currently active</p>
         </div>
 
         <div className="dashboard-card inactive-card">
-          <div className="card-icon">⊘</div>
+          <div className="card-icon"></div>
           <h3>Inactive Students</h3>
           <h2>{inactive}</h2>
           <p>Currently inactive</p>
         </div>
 
         <div className="dashboard-card course-card">
-          <div className="card-icon">📚</div>
+          <div className="card-icon"></div>
           <h3>Total Courses</h3>
           <h2>{courses.length}</h2>
           <p>Available courses</p>
