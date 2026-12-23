@@ -4,6 +4,7 @@
   padding: 10px;
 }
 
+/* Welcome Section */
 .dashboard-welcome {
   display: flex;
   justify-content: space-between;
@@ -33,6 +34,7 @@
   border-radius: 8px;
 }
 
+/* Dashboard Cards */
 .dashboard-cards {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -47,6 +49,7 @@
   border-radius: 14px;
   box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
   transition: transform 0.2s, box-shadow 0.2s;
+  min-width: 0;
 }
 
 .dashboard-card:hover {
@@ -95,6 +98,7 @@
 .dashboard-card h2 {
   color: #172554;
   font-size: 30px;
+  font-weight: 700;
   margin-bottom: 7px;
 }
 
@@ -103,6 +107,7 @@
   font-size: 12px;
 }
 
+/* Dashboard Bottom Sections */
 .dashboard-sections {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -115,6 +120,7 @@
   padding: 23px;
   border: 1px solid #e5e7eb;
   border-radius: 14px;
+  min-width: 0;
 }
 
 .section-heading {
@@ -136,6 +142,7 @@
   font-size: 12px;
 }
 
+/* Recent Students */
 .recent-student {
   display: flex;
   align-items: center;
@@ -154,6 +161,7 @@
   color: #2563eb;
   border-radius: 50%;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .recent-student-info {
@@ -179,6 +187,7 @@
   border-radius: 20px;
   font-size: 11px;
   font-weight: 600;
+  flex-shrink: 0;
 }
 
 .status.active {
@@ -197,6 +206,7 @@
   padding: 20px 0;
 }
 
+/* Quick Actions */
 .quick-actions p {
   color: #64748b;
   font-size: 13px;
@@ -221,15 +231,25 @@
   color: #4338ca;
 }
 
-@media (max-width: 1000px) {
+/* Responsive Design */
+@media (max-width: 1100px) {
   .dashboard-cards {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 650px) {
-  .dashboard-cards,
+@media (max-width: 750px) {
   .dashboard-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 650px) {
+  .dashboard {
+    padding: 5px;
+  }
+
+  .dashboard-cards {
     grid-template-columns: 1fr;
   }
 
@@ -240,5 +260,15 @@
   .recent-section,
   .quick-actions {
     padding: 16px;
+  }
+}
+
+@media (max-width: 400px) {
+  .recent-student {
+    flex-wrap: wrap;
+  }
+
+  .status {
+    margin-left: 50px;
   }
 }

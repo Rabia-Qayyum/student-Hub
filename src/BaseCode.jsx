@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import "./BaseCode.css";
-import { Routes, Route, NavLink } from "react-router-dom";
+import { Routes, Route, NavLink, Link } from "react-router-dom";
 
 import Dashboard from "./screens/Dashboard.jsx";
 import AddStudent from "./screens/addStudent.jsx";
@@ -13,13 +13,17 @@ import adminImage from "./media/admin.png";
 import logoImage from "./media/logo.png";
 
 function BaseCode() {
-  const [students, setStudents] = useState([]);
 
-  // Load students from localStorage
-  useEffect(() => {
-    const saved = JSON.parse(localStorage.getItem("students") || "[]");
-    setStudents(Array.isArray(saved) ? saved : []);
-  }, []);
+  // Load students directly from LocalStorage
+  const [students, setStudents] = useState(() => {
+    try {
+      const saved = localStorage.getItem("students");
+      return saved ? JSON.parse(saved) : [];
+    } catch (error) {
+      console.error("Error loading students:", error);
+      return [];
+    }
+  });
 
   // Save students whenever data changes
   useEffect(() => {
@@ -31,7 +35,8 @@ function BaseCode() {
 
       {/* Sidebar */}
       <aside className="sidebar">
-        <div className="brand">
+
+        <Link to="/" className="brand">
           <div className="brand-logo">
             <img src={logoImage} alt="StudentHub Logo" />
           </div>
@@ -40,7 +45,7 @@ function BaseCode() {
             <h2>StudentHub</h2>
             <small>Management System</small>
           </div>
-        </div>
+        </Link>
 
         <p className="menu-heading">MAIN MENU</p>
 
@@ -56,6 +61,7 @@ function BaseCode() {
           <p>StudentHub v1.0</p>
           <small>Manage students smarter.</small>
         </div>
+
       </aside>
 
       {/* Main Area */}
@@ -63,12 +69,14 @@ function BaseCode() {
 
         {/* Header */}
         <header className="top-header">
+
           <div className="header-title">
             <h3>Student Management</h3>
             <p>Welcome back! Manage your institution.</p>
           </div>
 
           <div className="header-right">
+
             <input
               type="search"
               placeholder="Search..."
@@ -77,7 +85,7 @@ function BaseCode() {
 
             <div className="notification">♧</div>
 
-            <div className="profile">
+            <Link to="/profile" className="profile">
               <div className="profile-avatar">
                 <img src={adminImage} alt="Admin Profile" />
               </div>
@@ -86,13 +94,16 @@ function BaseCode() {
                 <strong>Admin</strong>
                 <small>Administrator</small>
               </div>
-            </div>
+            </Link>
+
           </div>
         </header>
 
         {/* Pages */}
         <main className="page-content">
+
           <Routes>
+
             <Route
               path="/"
               element={<Dashboard students={students} />}
@@ -109,7 +120,7 @@ function BaseCode() {
             />
 
             <Route
-             path="/all-students"
+              path="/all-students"
               element={
                 <AllStudents
                   students={students}
@@ -119,8 +130,11 @@ function BaseCode() {
             />
 
             <Route path="/contact" element={<Contact />} />
+
             <Route path="/about" element={<About />} />
+
           </Routes>
+
         </main>
 
         {/* Footer */}

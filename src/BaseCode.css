@@ -266,4 +266,15 @@ body {
     gap: 10px;
     flex-wrap: wrap;
   }
+  
+.brand {
+  text-decoration: none;
+  color: inherit;
+}
+
+.profile {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
 }

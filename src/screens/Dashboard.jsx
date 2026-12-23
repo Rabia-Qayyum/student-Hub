@@ -1,20 +1,29 @@
 
 import "./Dashboard.css";
+import { Link } from "react-router-dom";
 
-function Dashboard({ students }) {
-  const total = students.length;
+function Dashboard({ students = [] }) {
+  const safeStudents = Array.isArray(students) ? students : [];
 
-  const active = students.filter(
-    (s) => s.status === "Active"
+  const total = safeStudents.length;
+
+  const active = safeStudents.filter(
+    (s) => s.status?.toLowerCase() === "active"
   ).length;
 
-  const inactive = students.filter(
-    (s) => s.status === "Inactive"
+  const inactive = safeStudents.filter(
+    (s) => s.status?.toLowerCase() === "inactive"
   ).length;
 
-  const courses = [...new Set(students.map((s) => s.course))];
+  const courses = [
+    ...new Set(
+      safeStudents
+        .map((s) => s.course?.trim())
+        .filter(Boolean)
+    ),
+  ];
 
-  const recentStudents = [...students].slice(-5).reverse();
+  const recentStudents = [...safeStudents].slice(-5).reverse();
 
   return (
     <div className="dashboard">
@@ -67,21 +76,19 @@ function Dashboard({ students }) {
 
           {recentStudents.length > 0 ? (
             <div className="recent-students">
-              {recentStudents.map((student) => (
-                <div className="recent-student" key={student.id}>
+              {recentStudents.map((student, index) => (
+                <div className="recent-student" key={student.id ?? index}>
                   <div className="student-avatar">
-                    {student.name?.charAt(0).toUpperCase()}
+                    {student.name?.charAt(0).toUpperCase() || "S"}
                   </div>
 
                   <div className="recent-student-info">
-                    <strong>{student.name}</strong>
-                    <small>{student.course}</small>
+                    <strong>{student.name || "Unnamed Student"}</strong>
+                    <small>{student.course || "No course"}</small>
                   </div>
 
-                  <span
-                    className={`status ${student.status?.toLowerCase()}`}
-                  >
-                    {student.status}
+                  <span className={`status ${student.status?.toLowerCase() || ""}`}>
+                    {student.status || "Unknown"}
                   </span>
                 </div>
               ))}
@@ -96,8 +103,8 @@ function Dashboard({ students }) {
         <section className="quick-actions">
           <h2>Quick Actions</h2>
           <p>Manage your student records easily.</p>
-          <a href="/student-Hub/add-student">＋ Add New Student</a>
-          <a href="/student-Hub/all-students">View All Students →</a>
+          <Link to="/add-student">＋ Add New Student</Link>
+          <Link to="/all-students">View All Students →</Link>
         </section>
       </div>
     </div>
